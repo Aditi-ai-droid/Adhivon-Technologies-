@@ -620,6 +620,22 @@
             </p>
         </details>
 
+        <details class="faq-item">
+            <summary>What is the typical project development process?</summary>
+            <p>We begin by understanding your requirements, then discuss scope, design, development, review and delivery. The exact process depends on the project.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Do you offer AI automation services?</summary>
+            <p>We can discuss AI-powered solutions and workflow automation based on your requirements and project scope.</p>
+        </details>
+        <details class="faq-item">
+            <summary>Can you create custom web applications?</summary>
+            <p>Yes. Share your use case and requirements so we can discuss a suitable custom web application solution.</p>
+        </details>
+        <details class="faq-item">
+            <summary>How can I contact your team?</summary>
+            <p>You can use the project enquiry form, email adhivontechnologies@outlook.com or the contact links on this website.</p>
+        </details>
     </div>
 </section>
 
@@ -838,6 +854,46 @@
             "mailto:adhivontechnologies@outlook.com?subject=" +
             subject + "&body=" + body;
     });
+</script>
+
+
+<!-- ADHIVON BASIC CHATBOT (no paid API) -->
+<div id="adh-chat-root" class="adh-chat-root">
+  <button id="adh-chat-toggle" class="adh-chat-toggle" aria-label="Open ADHIVON chat" aria-expanded="false">
+    <span aria-hidden="true">✦</span><span class="adh-chat-dot"></span>
+  </button>
+  <section id="adh-chat-panel" class="adh-chat-panel" aria-label="ADHIVON chatbot" hidden>
+    <header class="adh-chat-header"><div><strong>ADHIVON Assistant</strong><small>Service guide · automated responses</small></div><button id="adh-chat-close" aria-label="Close chat">×</button></header>
+    <div id="adh-chat-messages" class="adh-chat-messages" aria-live="polite"></div>
+    <div id="adh-chat-quick" class="adh-chat-quick"></div>
+    <form id="adh-chat-form" class="adh-chat-form"><input id="adh-chat-input" type="text" placeholder="Ask about our services…" aria-label="Type a message" autocomplete="off"><button type="submit" aria-label="Send">➤</button></form>
+    <footer class="adh-chat-footer">Rule-based assistant · <a id="adh-chat-enquiry" href="#" target="_blank" rel="noopener">Project enquiry form</a></footer>
+  </section>
+</div>
+<script>
+/* Replace the placeholder below with your published Google Form URL. */
+const ADHIVON_ENQUIRY_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdJMznxfasR4xg3PIMnzSJXuULmhiDIgIP9FQhek9XFRtxeMg/viewform?usp=publish-editor';
+(function(){
+ const panel=document.getElementById('adh-chat-panel'), toggle=document.getElementById('adh-chat-toggle'), close=document.getElementById('adh-chat-close'), messages=document.getElementById('adh-chat-messages'), quick=document.getElementById('adh-chat-quick'), form=document.getElementById('adh-chat-form'), input=document.getElementById('adh-chat-input'), enquiry=document.getElementById('adh-chat-enquiry');
+ const services={
+ 'Website Development':'We build responsive websites and web experiences tailored to project goals, from business websites to web applications.',
+ 'UI/UX Design':'We help shape user-friendly digital experiences through interface design, user flows and visual design.',
+ 'AI Automation':'We can discuss AI-powered features and automation workflows suited to your business needs.',
+ 'Custom Web Applications':'We develop tailored web application solutions based on your workflow, requirements and scope.',
+ 'Contact Us':'Use the project enquiry form to share your requirements. Our team can review the details and follow up.'
+ };
+ const choices=['Website Development','UI/UX Design','AI Automation','Custom Web Applications','Contact Us'];
+ function addMessage(text,who='bot'){const el=document.createElement('div');el.className='adh-chat-message '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+ function renderButtons(){quick.replaceChildren();choices.forEach(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>respond(label));quick.appendChild(b);});const lead=document.createElement('a');lead.className='adh-chat-lead';lead.textContent='Start a Project / Submit Enquiry';lead.href=ADHIVON_ENQUIRY_FORM_URL;lead.target='_blank';lead.rel='noopener';lead.addEventListener('click',e=>{if(!isConfigured()){e.preventDefault();addMessage('The project enquiry form link has not been configured yet. Please contact adhivontechnologies@outlook.com.');}});quick.appendChild(lead);}
+ function isConfigured(){return ADHIVON_ENQUIRY_FORM_URL.startsWith('https://docs.google.com/forms/');}
+ function respond(label){addMessage(label,'user');if(services[label])addMessage(services[label]);else addMessage('I can help with our services or direct you to the project enquiry form.');renderButtons();}
+ function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.classList.add('is-open');if(!messages.dataset.started){addMessage('Hi! Welcome to ADHIVON TECHNOLOGIES. Select a service below or ask a question.');messages.dataset.started='1';renderButtons();}input.focus();}
+ function shut(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.classList.remove('is-open');toggle.focus();}
+ toggle.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
+ form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;addMessage(text,'user');input.value='';const normalized=text.toLowerCase();let match=choices.find(c=>normalized.includes(c.toLowerCase()));if(!match){if(/website|web|development|site/.test(normalized))match='Website Development';else if(/design|ui|ux/.test(normalized))match='UI/UX Design';else if(/automation|automate|ai/.test(normalized))match='AI Automation';else if(/application|app|custom software/.test(normalized))match='Custom Web Applications';else if(/contact|email|project|quote|price|cost/.test(normalized))match='Contact Us';}if(match)addMessage(services[match]);else addMessage('I can answer basic questions about our services. Please choose a service below or use the enquiry form to tell us about your project.');renderButtons();});
+ enquiry.href=ADHIVON_ENQUIRY_FORM_URL;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)shut();});
+})();
 </script>
 
 </body>
