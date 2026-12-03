@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ADHIVON TECHNOLOGIES</title>
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <h1>ADHIVON TECHNOLOGIES</h1>
+
+        <h2>Welcome Back</h2>
+
+        <p>Login or create your account</p>
+        <form id="loginForm">
+
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <input type="password" id="password" placeholder="Enter your password" required>
+
+    <button type="submit">Login</button>
+
+    <p>Don't have an account? <a href="#" id="registerLink">Register</a></p>
+
+</form>
+<form id="registerForm" class="hidden">
+
+    <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+    <input type="password" id="registerPassword" placeholder="Create password" required>
+
+    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+    <button type="submit">Create Account</button>
+
+    <p>Already have an account? <a href="#" id="loginLink">Login</a></p>
+
+</form>
+
+    </div>
+    <script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    const registerLink = document.getElementById("registerLink");
+    const loginLink = document.getElementById("loginLink");
+
+    registerLink.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        loginForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+    });
+
+    loginLink.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        registerForm.classList.add("hidden");
+        loginForm.classList.remove("hidden");
+    });
+     
+registerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    alert("Password matched! Backend integration is pending.");
+});
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (email === "" || password === "") {
+        alert("Please enter email and password!");
+        return;
+    }
+
+    alert("Login validation passed! Backend integration is pending.");
+});
+</script>
+</body>
+</html>
