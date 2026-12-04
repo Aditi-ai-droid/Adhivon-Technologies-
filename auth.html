@@ -27,6 +27,8 @@
 
     <button type="submit">Login</button>
 
+    <p id="loginMessage"></p>
+
     <p>Don't have an account? <a href="#" id="registerLink">Register</a></p>
 
 </form>
@@ -36,20 +38,25 @@
 
     <input type="email" id="registerEmail" placeholder="Enter your email" required>
 
-    <input type="password" id="registerPassword" placeholder="Create password" required>
+    <input type="password" id="registerPassword" placeholder="Create password" minlength="8" required>
 
-    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+    <input type="password" id="confirmPassword" placeholder="Confirm password" minlength="8" required>
 
     <button type="submit">Create Account</button>
 
+    <p id="registerMessage"></p>
+   
     <p>Already have an account? <a href="#" id="loginLink">Login</a></p>
 
 </form>
+
 
     </div>
     <script>
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
+    const loginMessage = document.getElementById("loginMessage");
+    const registerMessage = document.getElementById("registerMessage");
 
     const registerLink = document.getElementById("registerLink");
     const loginLink = document.getElementById("loginLink");
@@ -75,24 +82,27 @@ registerForm.addEventListener("submit", function(event) {
     const confirmPassword = document.getElementById("confirmPassword").value;
 
     if (password !== confirmPassword) {
-        alert("Passwords do not match!");
-        return;
-    }
+    registerMessage.textContent = "Passwords do not match!";
+    registerMessage.style.color = "red";
+    return;
+}
 
-    alert("Password matched! Backend integration is pending.");
+registerMessage.textContent = "Password matched! Backend integration is pending.";
+registerMessage.style.color = "green";
 });
 loginForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
+if (email === "" || password === "") {
+    loginMessage.textContent = "Please enter email and password!";
+    loginMessage.style.color = "red";
+    return;
+}
 
-    if (email === "" || password === "") {
-        alert("Please enter email and password!");
-        return;
-    }
-
-    alert("Login validation passed! Backend integration is pending.");
+loginMessage.textContent = "Login validation passed! Backend integration is pending.";
+loginMessage.style.color = "green";
 });
 </script>
 </body>
