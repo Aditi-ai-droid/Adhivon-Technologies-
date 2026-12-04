@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #020b18;
+    color: #f4f7ff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container {
+    text-align: center;
+    background: #0a1b2e;
+    padding: 40px;
+    border: 1px solid rgba(0, 217, 245, 0.2);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+}
+
+.auth-container h1 {
+    color: #00d9f5;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.auth-container h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.auth-container p {
+    color: #a9bdd3;
+}
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#loginForm input {
+    padding: 14px;
+    background: #061426;
+    border: 1px solid rgba(0, 217, 245, 0.3);
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#loginForm input:focus {
+    border-color: #00d9f5;
+}
+
+#loginForm button {
+    padding: 14px;
+    background: #087cf0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#loginForm button:hover {
+    background: #00a8d6;
+}
+
+#loginForm p {
+    margin-top: 10px;
+}
+
+#loginForm a {
+    color: #00d9f5;
+    text-decoration: none;
+}
+.hidden {
+    display: none;
+}
+.hidden {
+    display: none !important;
+}
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#registerForm input {
+    padding: 14px;
+    background: #061426;
+    border: 1px solid rgba(0, 217, 245, 0.3);
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#registerForm input:focus {
+    border-color: #00d9f5;
+}
+
+#registerForm button {
+    padding: 14px;
+    background: #087cf0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#registerForm a {
+    color: #00d9f5;
+    text-decoration: none;
+}
