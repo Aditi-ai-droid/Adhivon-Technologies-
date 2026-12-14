@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Login | ADHIVON TECHNOLOGIES</title>
-
     <link rel="stylesheet" href="auth.css">
 </head>
 
@@ -19,91 +18,254 @@
         <h2>Welcome Back</h2>
 
         <p>Login or create your account</p>
+
+        <!-- LOGIN FORM -->
         <form id="loginForm">
 
-    <input type="email" id="email" placeholder="Enter your email" required>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
 
-    <input type="password" id="password" placeholder="Enter your password" required>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
 
-    <button type="submit">Login</button>
+            <button type="submit">Login</button>
 
-    <p id="loginMessage"></p>
+            <p id="loginMessage"></p>
 
-    <p>Don't have an account? <a href="#" id="registerLink">Register</a></p>
+            <p>
+                Don't have an account?
+                <a href="#" id="registerLink">Register</a>
+            </p>
 
-</form>
-<form id="registerForm" class="hidden">
+        </form>
 
-    <input type="text" id="fullName" placeholder="Enter your full name" required>
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="hidden">
 
-    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Enter your full name"
+                minlength="2"
+                maxlength="50"
+                required
+            >
 
-    <input type="password" id="registerPassword" placeholder="Create password" minlength="8" required>
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Enter your email"
+                required
+            >
 
-    <input type="password" id="confirmPassword" placeholder="Confirm password" minlength="8" required>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Create password"
+                minlength="8"
+                required
+            >
 
-    <button type="submit">Create Account</button>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm password"
+                minlength="8"
+                required
+            >
 
-    <p id="registerMessage"></p>
-   
-    <p>Already have an account? <a href="#" id="loginLink">Login</a></p>
+            <button type="submit">Create Account</button>
 
-</form>
+            <p id="registerMessage"></p>
 
+            <p>
+                Already have an account?
+                <a href="#" id="loginLink">Login</a>
+            </p>
+
+        </form>
 
     </div>
+
+    <!-- API CONNECTION -->
+    <script src="api.js"></script>
+
     <script>
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-    const loginMessage = document.getElementById("loginMessage");
-    const registerMessage = document.getElementById("registerMessage");
 
-    const registerLink = document.getElementById("registerLink");
-    const loginLink = document.getElementById("loginLink");
+        // DOM ELEMENTS
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
 
-    registerLink.addEventListener("click", function(event) {
-        event.preventDefault();
+        const loginMessage = document.getElementById("loginMessage");
+        const registerMessage = document.getElementById("registerMessage");
 
-        loginForm.classList.add("hidden");
-        registerForm.classList.remove("hidden");
-    });
+        const registerLink = document.getElementById("registerLink");
+        const loginLink = document.getElementById("loginLink");
 
-    loginLink.addEventListener("click", function(event) {
-        event.preventDefault();
 
-        registerForm.classList.add("hidden");
-        loginForm.classList.remove("hidden");
-    });
+        // SWITCH TO REGISTER FORM
+        registerLink.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            loginForm.classList.add("hidden");
+            registerForm.classList.remove("hidden");
+
+            loginMessage.textContent = "";
+            registerMessage.textContent = "";
+
+        });
+
+
+        // SWITCH TO LOGIN FORM
+        loginLink.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            registerForm.classList.add("hidden");
+            loginForm.classList.remove("hidden");
+
+            loginMessage.textContent = "";
+            registerMessage.textContent = "";
+
+        });
+
+
+        // USER REGISTRATION
+        registerForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("registerEmail").value.trim();
+            const password = document.getElementById("registerPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            // PASSWORD VALIDATION
+            if (password !== confirmPassword) {
+
+                registerMessage.textContent = "Passwords do not match!";
+                registerMessage.style.color = "red";
+
+                return;
+
+            }
+
+            const submitButton = registerForm.querySelector("button[type='submit']");
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Creating Account...";
+
+            registerMessage.textContent = "";
+
+            try {
+
+                const data = await apiRequest("/auth/register", {
+
+                    method: "POST",
+
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password
+                    })
+
+                });
+
+                // STORE AUTHENTICATION DETAILS
+                localStorage.setItem("adhivonToken", data.token);
+
+                localStorage.setItem(
+                    "adhivonUser",
+                    JSON.stringify(data.user)
+                );
+
+                registerMessage.textContent = "Account created successfully!";
+
+                registerMessage.style.color = "green";
+
+                registerForm.reset();
+
+            } catch (error) {
+
+                registerMessage.textContent = error.message;
+
+                registerMessage.style.color = "red";
+
+            } finally {
+
+                submitButton.disabled = false;
+
+                submitButton.textContent = "Create Account";
+
+            }
+
+        });
+
+
+        // LOGIN FORM
+        // Backend login integration is the next step.
+        
      
-registerForm.addEventListener("submit", function(event) {
+loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const password = document.getElementById("registerPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-    if (password !== confirmPassword) {
-    registerMessage.textContent = "Passwords do not match!";
-    registerMessage.style.color = "red";
-    return;
-}
-
-registerMessage.textContent = "Password matched! Backend integration is pending.";
-registerMessage.style.color = "green";
-});
-loginForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value;
+    const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
-if (email === "" || password === "") {
-    loginMessage.textContent = "Please enter email and password!";
-    loginMessage.style.color = "red";
-    return;
-}
 
-loginMessage.textContent = "Login validation passed! Backend integration is pending.";
-loginMessage.style.color = "green";
+    const submitButton = loginForm.querySelector("button[type='submit']");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Logging in...";
+    loginMessage.textContent = "";
+
+    try {
+        const data = await apiRequest("/auth/login", {
+            method: "POST",
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
+
+        // Store JWT token
+        localStorage.setItem("adhivonToken", data.token);
+
+        // Store user information
+        localStorage.setItem(
+            "adhivonUser",
+            JSON.stringify(data.user)
+        );
+
+        loginMessage.textContent = "Login successful! Redirecting...";
+        loginMessage.style.color = "green";
+
+        loginForm.reset();
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } catch (error) {
+        loginMessage.textContent = error.message;
+        loginMessage.style.color = "red";
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Login";
+    }
 });
-</script>
+
+
+    </script>
+
 </body>
 </html>
